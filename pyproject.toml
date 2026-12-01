@@ -6,7 +6,7 @@ requires = [
 ]
 
 [project]
-authors = [{name = "Anaconda, Inc.", email = "conda@continuum.io"}]
+authors = [{ name = "Anaconda, Inc.", email = "conda@continuum.io" }]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
@@ -38,7 +38,7 @@ keywords = [
   "key",
   "compromise",
 ]
-license = {file = "LICENSE"}
+license = { file = "LICENSE" }
 name = "conda-content-trust"
 readme = "README.md"
 requires-python = ">=3.10"
