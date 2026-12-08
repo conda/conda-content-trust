@@ -7,7 +7,7 @@ conda/infrastructure:
   - .github/workflows/cla.yml
   - .github/workflows/update.yml
 
-  # [optional] to include repo in https://github.com/orgs/conda/projects/2
+  # [optional] issue label automation
   - .github/workflows/issues.yml
   - .github/workflows/labels.yml
 
@@ -18,12 +18,9 @@ conda/infrastructure:
   # [optional] canary build workflow
   - src: templates/workflows/build.yml
     dst: .github/workflows/build.yml
-    # For noarch packages, add:
     with:
       noarch: true
-  # For repos whose test workflow is not named "Tests", add:
-  #   with:
-  #     tests_workflow: Test
+
   # [optional] general processes for the conda org
   - src: templates/HOW_WE_USE_GITHUB.md
     dst: HOW_WE_USE_GITHUB.md
@@ -42,10 +39,10 @@ conda/infrastructure:
     dst: .github/ISSUE_TEMPLATE/epic.yml
 
   # [optional] standard PR template
-  - src: templates/pull_requests/news_tests_docs.md
-    dst: .github/template-files/templates/pull_request_template_details.md
   - src: templates/pull_requests/base.md
     dst: .github/PULL_REQUEST_TEMPLATE.md
+  - src: templates/pull_requests/news_tests_docs.md
+    dst: .github/template-files/templates/pull_request_template_details.md
 
   # [optional] dependabot
   - src: templates/dependabot.yml
@@ -59,16 +56,11 @@ conda/infrastructure:
   # Select one of the following:
   # conda and conda-build release file or
   # Cadence release file
-  # - src: templates/releases/RELEASE.md
   # On demand release file
   - src: templates/releases/RELEASE_ON_DEMAND.md
     dst: RELEASE.md
     with:
-      #     canary_channel: https://anaconda.org/conda-canary
-      #     # CalVer placeholders
-      #     placeholder: YY.MM.MICRO
-      #     placeholder_x: YY.MM.x
-      #     # SemVer placeholders
+      # SemVer placeholders
       placeholder: MAJOR.MINOR.PATCH
       placeholder_x: MAJOR.MINOR.x
   - src: templates/releases/rever.xsh
